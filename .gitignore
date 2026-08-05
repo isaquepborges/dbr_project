@@ -1,0 +1,30 @@
+.databricks/
+build/
+dist/
+__pycache__/
+*.egg-info
+.venv/
+
+scratch/**
+!scratch/README.md
+
+**/explorations/**
+**/!explorations/README.md
+
+# AI Dev Kit
+.ai-dev-kit/
+
+# Agent tools locais
+.agents/
+.claude/
+.cursor/
+.gemini/
+.kiro/
+.opencode/
+.windsurf/
+
+# Databricks AI Tools
+.github/skills/
+
+# VS Code
+.vscode/__builtins__.pyi
