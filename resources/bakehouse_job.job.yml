@@ -1,0 +1,12 @@
+resources:
+  jobs:
+    bakehouse_job:
+      name: bakehouse-medallion-job
+      max_concurrent_runs: 1
+      tasks:
+        - task_key: run_pipeline
+          pipeline_task:
+            pipeline_id: ${resources.pipelines.bakehouse_pipeline_v2.id}
+      permissions:
+        - level: CAN_VIEW
+          group_name: users

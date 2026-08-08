@@ -1,5 +1,5 @@
 [project]
-name = "dbr_cline"
+name = "dbr_project"
 version = "0.0.1"
 authors = [{ name = "isaqueborges013@gmail.com" }]
 requires-python = ">=3.10,<3.13"
@@ -21,7 +21,7 @@ dev = [
 ]
 
 [project.scripts]
-main = "dbr_cline.main:main"
+main = "dbr_project.main:main"
 
 [build-system]
 requires = ["hatchling"]

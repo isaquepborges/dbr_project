@@ -1,0 +1,239 @@
+{
+  "version": 1,
+  "name": "Bakehouse Medallion Dashboard",
+  "displayName": "Bakehouse Medallion Dashboard",
+  "datasets": [
+    {
+      "name": "kpis",
+      "displayName": "KPIs",
+      "query": "SELECT SUM(revenue) AS total_revenue, SUM(orders) AS total_orders, SUM(revenue) / SUM(orders) AS avg_ticket, COUNT(CASE WHEN orders > 0 THEN 1 END) AS active_franchises FROM workspace.gold.franchise_performance"
+    },
+    {
+      "name": "daily_revenue",
+      "displayName": "Daily Revenue",
+      "query": "SELECT order_date, revenue FROM gold.daily_sales_by_franchise"
+    },
+    {
+      "name": "sales_by_product",
+      "displayName": "Sales by Product",
+      "query": "SELECT product, revenue, units_sold, orders FROM gold.sales_by_product ORDER BY revenue DESC"
+    },
+    {
+      "name": "payment_mix",
+      "displayName": "Payment Mix",
+      "query": "SELECT payment_method, SUM(total_price) AS revenue, COUNT(DISTINCT transactionID) AS orders FROM silver.transactions GROUP BY payment_method"
+    },
+    {
+      "name": "franchise_map",
+      "displayName": "Franchise Map",
+      "query": "SELECT franchise_name, city, country, latitude, longitude, revenue FROM gold.franchise_performance"
+    },
+    {
+      "name": "sales_by_country",
+      "displayName": "Sales by Country",
+      "query": "SELECT country, revenue, orders, active_franchises, avg_ticket FROM gold.sales_by_country ORDER BY revenue DESC"
+    },
+    {
+      "name": "franchise_ranking",
+      "displayName": "Franchise Ranking",
+      "query": "SELECT franchise_name, city, country, revenue, orders, avg_ticket FROM gold.franchise_performance ORDER BY revenue DESC"
+    },
+    {
+      "name": "sentiment_overall",
+      "displayName": "Sentiment Overall",
+      "query": "SELECT 'Positive' AS sentiment, SUM(positive_reviews) AS review_count FROM gold.sentiment_by_franchise UNION ALL SELECT 'Negative', SUM(negative_reviews) FROM gold.sentiment_by_franchise UNION ALL SELECT 'Neutral', SUM(neutral_reviews) FROM gold.sentiment_by_franchise UNION ALL SELECT 'Mixed', SUM(mixed_reviews) FROM gold.sentiment_by_franchise"
+    },
+    {
+      "name": "sentiment_by_franchise",
+      "displayName": "Sentiment by Franchise",
+      "query": "SELECT franchise_name, country, review_count, positive_reviews, negative_reviews, neutral_reviews, mixed_reviews, positive_rate FROM gold.sentiment_by_franchise ORDER BY review_count DESC"
+    }
+  ],
+  "pages": [
+    {
+      "name": "overview",
+      "displayName": "Overview",
+      "visualizations": [
+        {
+          "name": "title",
+          "title": "## Bakehouse — Visao Geral do Negocio",
+          "type": "MULTILINE_TEXTBOX",
+          "layout": {"x": 0, "y": 0, "w": 12, "h": 1}
+        },
+        {
+          "name": "subtitle",
+          "title": "48 franquias em 9 paises — receita, pedidos, mix de produtos e satisfacao dos clientes",
+          "type": "MULTILINE_TEXTBOX",
+          "layout": {"x": 0, "y": 1, "w": 12, "h": 1}
+        },
+        {
+          "name": "kpi-revenue",
+          "title": "Receita Total",
+          "type": "COUNTER",
+          "dataset": "kpis",
+          "config": {
+            "valueField": "total_revenue",
+            "format": {"type": "currency", "currencyCode": "USD", "compact": true, "decimalPlaces": 1}
+          },
+          "layout": {"x": 0, "y": 2, "w": 3, "h": 4}
+        },
+        {
+          "name": "kpi-orders",
+          "title": "Pedidos",
+          "type": "COUNTER",
+          "dataset": "kpis",
+          "config": {
+            "valueField": "total_orders",
+            "format": {"type": "number", "compact": true}
+          },
+          "layout": {"x": 3, "y": 2, "w": 3, "h": 4}
+        },
+        {
+          "name": "kpi-avg-ticket",
+          "title": "Ticket Medio",
+          "type": "COUNTER",
+          "dataset": "kpis",
+          "config": {
+            "valueField": "avg_ticket",
+            "format": {"type": "currency", "currencyCode": "USD", "decimalPlaces": 2}
+          },
+          "layout": {"x": 6, "y": 2, "w": 3, "h": 4}
+        },
+        {
+          "name": "kpi-franchises",
+          "title": "Franquias Ativas",
+          "type": "COUNTER",
+          "dataset": "kpis",
+          "config": {
+            "valueField": "active_franchises",
+            "format": {"type": "number"}
+          },
+          "layout": {"x": 9, "y": 2, "w": 3, "h": 4}
+        },
+        {
+          "name": "header-revenue",
+          "title": "### Receita ao longo do tempo",
+          "type": "MULTILINE_TEXTBOX",
+          "layout": {"x": 0, "y": 6, "w": 12, "h": 1}
+        },
+        {
+          "name": "daily-revenue-line",
+          "title": "Receita Diaria",
+          "type": "LINE",
+          "dataset": "daily_revenue",
+          "config": {
+            "xField": "order_date",
+            "yField": "revenue"
+          },
+          "layout": {"x": 0, "y": 7, "w": 12, "h": 6}
+        },
+        {
+          "name": "header-products",
+          "title": "### Produtos e formas de pagamento",
+          "type": "MULTILINE_TEXTBOX",
+          "layout": {"x": 0, "y": 13, "w": 12, "h": 1}
+        },
+        {
+          "name": "revenue-by-product",
+          "title": "Receita por Produto",
+          "type": "BAR",
+          "dataset": "sales_by_product",
+          "config": {
+            "xField": "product",
+            "yField": "revenue"
+          },
+          "layout": {"x": 0, "y": 14, "w": 6, "h": 6}
+        },
+        {
+          "name": "payment-mix-pie",
+          "title": "Mix de Meio de Pagamento",
+          "type": "PIE",
+          "dataset": "payment_mix",
+          "config": {
+            "valueField": "revenue",
+            "categoryField": "payment_method"
+          },
+          "layout": {"x": 6, "y": 14, "w": 6, "h": 6}
+        },
+        {
+          "name": "header-franchises",
+          "title": "### Franquias e paises",
+          "type": "MULTILINE_TEXTBOX",
+          "layout": {"x": 0, "y": 20, "w": 12, "h": 1}
+        },
+        {
+          "name": "franchise-map",
+          "title": "Franquias por Localizacao (tamanho = receita)",
+          "type": "SCATTER",
+          "dataset": "franchise_map",
+          "config": {
+            "xField": "longitude",
+            "yField": "latitude",
+            "sizeField": "revenue"
+          },
+          "layout": {"x": 0, "y": 21, "w": 6, "h": 6}
+        },
+        {
+          "name": "revenue-by-country",
+          "title": "Receita por Pais",
+          "type": "BAR",
+          "dataset": "sales_by_country",
+          "config": {
+            "xField": "country",
+            "yField": "revenue"
+          },
+          "layout": {"x": 6, "y": 21, "w": 6, "h": 6}
+        },
+        {
+          "name": "franchise-ranking-table",
+          "title": "Ranking de Franquias (por receita)",
+          "type": "TABLE",
+          "dataset": "franchise_ranking",
+          "config": {
+            "columns": [
+              {"field": "franchise_name", "label": "Franquia"},
+              {"field": "city", "label": "Cidade"},
+              {"field": "country", "label": "Pais"},
+              {"field": "revenue", "label": "Receita"},
+              {"field": "orders", "label": "Pedidos"},
+              {"field": "avg_ticket", "label": "Ticket Medio"}
+            ]
+          },
+          "layout": {"x": 0, "y": 27, "w": 12, "h": 6}
+        },
+        {
+          "name": "header-sentiment",
+          "title": "### Satisfacao dos clientes",
+          "type": "MULTILINE_TEXTBOX",
+          "layout": {"x": 0, "y": 33, "w": 12, "h": 1}
+        },
+        {
+          "name": "sentiment-overall-pie",
+          "title": "Sentimento dos Reviews (geral)",
+          "type": "PIE",
+          "dataset": "sentiment_overall",
+          "config": {
+            "valueField": "review_count",
+            "categoryField": "sentiment"
+          },
+          "layout": {"x": 0, "y": 34, "w": 6, "h": 6}
+        },
+        {
+          "name": "sentiment-by-franchise-table",
+          "title": "Sentimento por Franquia",
+          "type": "TABLE",
+          "dataset": "sentiment_by_franchise",
+          "config": {
+            "columns": [
+              {"field": "franchise_name", "label": "Franquia"},
+              {"field": "country", "label": "Pais"},
+              {"field": "review_count", "label": "Reviews"},
+              {"field": "positive_rate", "label": "% Positivos"}
+            ]
+          },
+          "layout": {"x": 6, "y": 34, "w": 6, "h": 6}
+        }
+      ]
+    }
+  ]
+}

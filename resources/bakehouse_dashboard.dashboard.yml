@@ -1,0 +1,8 @@
+resources:
+  dashboards:
+    bakehouse_dashboard:
+      display_name: Bakehouse Medallion Dashboard
+      file_path: ../src/dashboards/bakehouse_dashboard.lvdash.json
+      warehouse_id: ${var.warehouse_id}
+      dataset_catalog: ${var.catalog}
+      dataset_schema: ${var.schema}

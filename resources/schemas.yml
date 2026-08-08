@@ -1,0 +1,5 @@
+# schemas.yml
+# Schema resources are managed directly by the Lakeflow pipeline definitions
+# in src/pipelines/bakehouse/transformations/{bronze,silver,gold}.sql
+# This file is intentionally left empty to prevent the bundle from trying to create
+# schemas with automatic prefixes.
